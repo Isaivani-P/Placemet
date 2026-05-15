@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Applied Students</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:linear-gradient(to right,#141e30,#243b55);
+    padding:30px;
+}
+.box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ccc;
+}
+th{
+    background:#243b55;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Applied Students</h2>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>CGPA</th>
+    <th>Company</th>
+</tr>
+
+{% for a in applied %}
+<tr>
+    <td>{{ a[1] }}</td>
+    <td>{{ a[2] }}</td>
+    <td>{{ a[3] }}</td>
+    <td>{{ a[4] }}</td>
+    <td>{{ a[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</body>
+</html>

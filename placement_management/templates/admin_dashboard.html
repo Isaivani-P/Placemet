@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+}
+
+/* LEFT SIDEBAR */
+.sidebar{
+    width:230px;
+    background:#7377aa;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+}
+
+.menu{
+    margin-bottom:15px;
+    padding:10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.menu:hover{
+    background:#6137c3;
+}
+
+/* RIGHT CONTENT */
+.main{
+    flex:1;
+    background:linear-gradient(to right,#1d2671,#c33764);
+    padding:30px;
+    display:block;
+}
+header{
+    background:#fff;
+    padding:15px 20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    text-decoration:none;
+    background:#eb4f07;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:5px;
+}
+
+.section{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(12, 161, 206, 0.25);
+    display:none;
+    width:100%;
+}
+
+.section.active{
+    display:block;
+}
+.search-box {
+    padding: 8px;
+    width: 300px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #f2f2f2;   /* Change this */
+    color: #333;
+}
+.search-box:focus {
+    outline: none;
+    border: 1px solid #00f2fe;
+    box-shadow: 0 0 8px #00f2fe;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#1d2671;
+    color:#fff;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:#fff;
+    padding:6px 10px;
+    border-radius:4px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT MENU -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+
+    <div class="menu" onclick="showSection('students')">Students</div>
+    <div class="menu" onclick="showSection('companies')">Companies</div>
+    <div class="menu" onclick="showSection('applications')">Applications</div>
+    <div class="menu" onclick="showSection('jobs')">Posted Jobs</div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="main">
+    <h2>Placement Management System</h2><br><br>
+<header>
+    
+    <h2>Admin Dashboard</h2>
+    <a href="/">Logout</a>
+</header>
+
+<!-- STUDENTS -->
+<div id="students" class="section active">
+    <h3>Registered Students</h3>
+    
+    <!-- 🔍 Application Search -->
+    <input type="text" id="studentSearch"
+       class="search-box"
+       placeholder="Search by Name or Email..."
+       onkeyup="searchStudents()">
+
+    {% if students %}
+    <table id="studentTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>CGPA</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }}</td>
+            <td>
+                <a class="delete-btn"
+                   href="/delete_student/{{ s[0] }}"
+                   onclick="return confirm('Delete this student?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    No students found
+    {% endif %}
+</div>
+<!-- COMPANIES -->
+<div id="companies" class="section">
+    <h3>Registered Companies</h3>
+    <!-- 🔍 Company Search -->
+   <input type="text"
+       id="companySearch"
+       class="search-box"
+       placeholder="Search by Company Name or Email..."
+       onkeyup="searchCompanies()">
+    {% if companies %}
+    <table id="companyTable">
+        <tr>
+            <th>ID</th>
+            <th>Company Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+
+        {% for c in companies %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>
+            <a class="delete-btn"
+           href="/delete_company/{{ c[0] }}"
+           onclick="return confirm('Delete this company?')">
+           Delete
+            </a>
+        </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    No companies found
+    {% endif %}
+</div>
+
+<!-- APPLICATIONS -->
+<div id="applications" class="section">
+    <h3>Applied Students</h3>
+    <!-- 🔍 Application Search -->
+    <input type="text"
+       id="applicationSearch"
+       class="search-box"
+       placeholder="Search by Student, Company or Job..."
+       onkeyup="searchApplications()">
+    {% if applications %}
+    <table id="applicationTable">
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Job</th>
+            <th>Company</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app[0] }}</td>
+            <td>{{ app[1] }}</td>
+            <td>{{ app[2] }}</td>
+            <td>{{ app[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    No applications found
+    {% endif %}
+</div>
+
+<!-- POSTED JOBS -->
+<div id="jobs" class="section">
+
+<h3>Posted Jobs</h3>
+
+<input type="text" id="jobSearch" placeholder="Search jobs..." onkeyup="searchJobs()" style="
+padding:8px;
+width:250px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+">
+
+{% if jobs %}
+<table id="jobsTable">
+<tr>
+<th>ID</th>
+<th>Job Title</th>
+<th>Department</th>
+<th>Min CGPA</th>
+<th>Company</th>
+</tr>
+
+{% for j in jobs %}
+<tr>
+<td>{{ j[0] }}</td>
+<td>{{ j[1] }}</td>
+<td>{{ j[2] }}</td>
+<td>{{ j[3] }}</td>
+<td>{{ j[4] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% else %}
+<p>No jobs posted</p>
+{% endif %}
+
+</div>
+</div>
+<script>
+function showSection(id){
+    document.querySelectorAll(".section").forEach(sec=>{
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+/* 🔍 Student Search Function */
+function searchStudents(){
+    let input = document.getElementById("studentSearch").value.toLowerCase();
+    let table = document.getElementById("studentTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for(let i = 1; i < tr.length; i++){
+        let name = tr[i].getElementsByTagName("td")[1];
+        let email = tr[i].getElementsByTagName("td")[2];
+
+        if(name || email){
+            let nameValue = name.textContent.toLowerCase();
+            let emailValue = email.textContent.toLowerCase();
+
+            if(nameValue.includes(input) || emailValue.includes(input)){
+                tr[i].style.display = "";
+            }else{
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+/* Company Search */
+function searchCompanies(){
+    let input = document.getElementById("companySearch").value.toLowerCase();
+    let table = document.getElementById("companyTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for(let i = 1; i < tr.length; i++){
+        let name = tr[i].getElementsByTagName("td")[1];
+        let email = tr[i].getElementsByTagName("td")[2];
+
+        let nameValue = name.textContent.toLowerCase();
+        let emailValue = email.textContent.toLowerCase();
+
+        if(nameValue.includes(input) || emailValue.includes(input)){
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+    }
+}
+
+
+/* Applied Students Search */
+function searchApplications(){
+    let input = document.getElementById("applicationSearch").value.toLowerCase();
+    let table = document.getElementById("applicationTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for(let i = 1; i < tr.length; i++){
+        let student = tr[i].getElementsByTagName("td")[0];
+        let email = tr[i].getElementsByTagName("td")[1];
+        let job = tr[i].getElementsByTagName("td")[2];
+        let company = tr[i].getElementsByTagName("td")[3];
+
+        let rowText = (
+            student.textContent +
+            email.textContent +
+            job.textContent +
+            company.textContent
+        ).toLowerCase();
+
+        if(rowText.includes(input)){
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+    }
+}
+/* Posted Jobs Search */
+function searchJobs(){
+    let input = document.getElementById("jobSearch").value.toLowerCase();
+    let table = document.getElementById("jobsTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for(let i = 1; i < tr.length; i++){
+        let rowText = tr[i].textContent.toLowerCase();
+
+        if(rowText.includes(input)){
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

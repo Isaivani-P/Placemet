@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Placement Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1d2671);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    font-family: Arial, sans-serif;
+}
+
+@keyframes gradientMove{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+}
+@keyframes zoom{
+    0%{ background-size:100%; }
+    100%{ background-size:110%; }
+} 
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00f5ff;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00f5ff;
+}
+
+/* Hero Section */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px;
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero-text h1{
+    font-size:55px;
+    background: linear-gradient(to right,#ff00cc,#00f5ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.6;
+    color:#ddd;
+}
+
+/* Buttons */
+.buttons{
+    margin-top:30px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin-right:15px;
+    transition:0.3s;
+}
+
+.student-btn{
+    background:linear-gradient(45deg,#ff00cc,#9c27b0);
+    color:white;
+}
+
+.company-btn{
+    background:linear-gradient(45deg,#00f5ff,#2196f3);
+    color:white;
+}
+
+.hero-right img{
+    width:100%;
+    max-width:450px;
+    animation: floatMove 4s ease-in-out infinite;
+}
+
+@keyframes floatMove{
+    0%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-20px);
+    }
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px rgba(0,255,255,0.6);
+}
+
+/* Floating animation circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    animation: float 6s infinite ease-in-out;
+}
+
+.circle1{ width:200px;height:200px; top:60%; left:10%; }
+.circle2{ width:150px;height:150px; top:20%; right:15%; }
+.circle3{ width:100px;height:100px; bottom:10%; right:40%; }
+.circle4{ width:250px;height:250px; bottom:10%; right:90%; }
+.circle5{ width:130px;height:130px; bottom:10%; left:40%; }
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎓 AI Placement Portal</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/student_login">Student</a></li>
+        <li><a href="/company_login">Company</a></li>
+        <li><a href="/admin_login">Admin</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Placement Management System</h1>
+        <br>
+        <p>
+            AI-powered placement platform connecting students, 
+            companies and administrators in one smart ecosystem.
+            Get job recommendations based on CGPA & skills.
+        </p>
+        <br>
+        <div class="buttons">
+            <button class="btn student-btn"
+                onclick="window.location.href='/student_register'">
+                Student Register
+            </button>
+
+            <button class="btn company-btn"
+                onclick="window.location.href='/company_register'">
+                Company Register
+            </button>
+        </div>
+    </div>
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='images/profile.webp') }}" alt="Placement Image">
+    </div>
+</div>
+
+<!-- Floating background shapes -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+<div class="circle circle4"></div>
+<div class="circle circle5"></div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg,#722abb,#0f2027,#00c6ff);
+            color: white;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffdd00;
+        }
+
+        h3 {
+            margin-top: 40px;
+            color: #00f2fe;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(226, 18, 18, 0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #3333ff;
+        }
+
+        button {
+            padding: 6px 12px;
+            background: #00f2fe;
+            color: #001e3c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        .logout {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .logout a {
+            background: #ff4b5c;
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .logout a:hover {
+            background: #ff1e38;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="logout">
+    <a href="/logout">Logout</a>
+</div>
+<h2>Placement Management System</h2>
+    
+<h2>Welcome {{ student["name"] }} 🎓</h2>
+
+<!-- ✅ Eligible Jobs -->
+<h3>Eligible Jobs</h3>
+
+{% if eligible_jobs %}
+<table>
+<tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Department</th>
+    <th>Min CGPA</th>
+    <th>Company</th>
+    <th>Company Email</th>
+    <th>Action</th>
+</tr>
+
+{% for job in eligible_jobs %}
+<tr>
+    <td>{{ job["id"] }}</td>
+    <td>{{ job["title"] }}</td>
+    <td>{{ job["department"] }}</td>
+    <td>{{ job["min_cgpa"] }}</td>
+    <td>{{ job["company_name"] }}</td>
+    <td>{{ job["company_email"] }}</td>
+    <td>
+        {% if job["id"] in applied_jobs %}
+            <button disabled>Applied</button>
+        {% else %}
+            <a href="/apply/{{ job['id'] }}">
+                <button>Apply</button>
+            </a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% else %}
+<p>No eligible jobs available.</p>
+{% endif %}
+
+
+
+</body>
+</html>

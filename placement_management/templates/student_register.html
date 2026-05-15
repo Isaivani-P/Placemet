@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(to right,#1d2671,#c33764);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.form-box{
+background:#fff;
+width:380px;
+padding:30px;
+border-radius:12px;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.form-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#1d2671;
+}
+
+.form-box input,
+.form-box select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.form-box button{
+width:100%;
+padding:12px;
+background:#1d2671;
+color:#fff;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.form-box button:hover{
+background:#c33764;
+}
+
+.back{
+text-align:center;
+margin-top:10px;
+}
+
+.back a{
+text-decoration:none;
+color:#1d2671;
+font-size:14px;
+}
+.popup {
+    position: fixed;       /* Stay fixed on the screen */
+    top: 20px;             /* Distance from top */
+    right: 20px;           /* Distance from right */
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: none;         /* Initially hidden */
+    z-index: 1000;         /* Appear on top of other elements */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.error-box {
+    background-color: #ffdddd;
+    color: #b30000;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-left: 6px solid red;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Placement <br> Management System</h2>
+    <h2>Student Registration</h2>
+{% if error %}
+<div class="error-box">
+    {{ error }}
+</div>
+{% endif %}
+<!-- 🔥 IMPORTANT FORM -->
+<form id="studentForm" enctype="multipart/form-data">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email" required>
+
+<select name="department" required>
+<option value="">Select Department</option>
+<option value="B.SC CS">B.SC CS</option>
+<option value="B.SC IT">B.SC IT</option>
+<option value="B.SC MATHS">B.SC MATHS</option>
+<option value="B.SC PHYSICS">B.SC PHYSICS</option>
+<option value="B.SC CHEMISTRY">B.SC CHEMISTRY</option>
+</select>
+
+<input type="number" step="0.01" name="cgpa" placeholder="CGPA" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<input type="file" name="resume" accept=".pdf">
+
+<button type="submit">Register</button>
+
+</form>
+
+<div class="back">
+<a href="/">← Back to Home</a>
+</div>
+
+</div>
+<div id="popup" class="popup"></div>
+<script>
+const form = document.getElementById("studentForm");
+const popup = document.getElementById("popup");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch("/student_register", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            showPopup("Registered Successfully!", false);
+
+            setTimeout(() => {
+                window.location.href = "/student_login";
+            }, 1500);
+        }
+        else{
+            showPopup(data.message || "Registration Failed!", true);
+        }
+    })
+    .catch(() => {
+        showPopup("Server Error!", true);
+    });
+});
+
+function showPopup(message, isError){
+    popup.textContent = message;
+    popup.style.display = "block";
+
+    if(isError){
+        popup.style.background = "#ffdddd";
+        popup.style.color = "#b30000";
+    } else {
+        popup.style.background = "#d4edda";
+        popup.style.color = "#155724";
+    }
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 3000);
+}
+</script>
+</body>
+</html>
